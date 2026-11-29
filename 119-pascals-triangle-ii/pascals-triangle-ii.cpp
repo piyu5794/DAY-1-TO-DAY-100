@@ -1,0 +1,15 @@
+class Solution {
+public:
+    vector<int> getRow(int rowIndex) {
+        vector<vector<int>> dp;
+        int i;
+        for(i=0; i<=rowIndex; i++){
+            vector<int> v(i +1,1);
+            for(int j=1; j<i; j++){
+                v[j] =dp[i-1][j-1] +dp[i-1][j];
+            }
+            dp.push_back(v);
+        }
+        return dp[i-1];
+    }
+};
