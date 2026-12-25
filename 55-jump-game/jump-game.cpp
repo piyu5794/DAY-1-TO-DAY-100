@@ -19,7 +19,7 @@ public:
         if(idx>= nums.size()-1) return true;
         bool ans =false;
         if(dp[idx] != -1) return dp[idx];
-        if(nums[idx] >= nums.size() -1 -idx) return dp[idx] =true;
+        if(nums[idx] >= nums.size() -1 -idx) return true;
         for(int i=1; i<=nums[idx]; i++){
             ans =ans || solve(idx+i, nums);
             if(ans) break;
